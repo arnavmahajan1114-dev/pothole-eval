@@ -54,37 +54,18 @@ minimum is 0.31 when a miss costs 10 to 20 false alarms. The threshold was picke
 ## Questions
 
 ### a. How good is this model?
-I would give two numbers at our recommended setting of 0.30: it finds about 85 of every 100 potholes, and about
-48 of every 100 alarms are real. Recall matters because a missed pothole stays on the highway and is a safety risk.
-Precision matters because it tells the client how many crew trips will be wasted. I would add that these come from
-only 59 potholes, so true recall could plausibly be anywhere from about 73% to 92%. They also depend on label quality,
-and say nothing about other roads, seasons or cameras. At the vendor's own setting of 0.50, recall is only 66%.
-I would not quote accuracy: only 7% of tiles have potholes, so a system that never raises an alarm scores 93%
-while being useless.
+I'd tell the client two things, both at a threshold of 0.30. Out of every 100 potholes, the model catches about 85. And out of every 100 times it raises an alarm, only about 48 are real potholes. So it finds most of them, but roughly half the crew trips would be wasted. I care about the first number because a missed pothole is a danger on the road, and the second because wasted trips cost time and money. I wouldn't quote accuracy. Potholes are so rare here that a model which never reports one still scores about 93%. I'd also be upfront that we only had 59 potholes to test on, so the real catch rate could be anywhere from about 73 to 92 out of 100. At the vendor's setting of 0.50, it catches only 66 out of 100.
 
 ### b. Top three fixes
-1. **Fix the labels and the test set.** Re-label all `ann_03` tiles and all disagreements, agree written rules,
-use one spelling per class, remove overlap and get the 18 missing scores. I expect the measured numbers to change
-and become trustworthy; the model itself will not improve.
-2. **Teach it that repair patches are not potholes.** Retrain with many patch examples, labelled as negative.
-This targets 32 of 35 false alarms at 0.50, so precision should rise sharply, provided recall holds.
-3. **Add varied potholes and conditions, especially evening and D3.** Keep whole surveys or road sections out of
-training for testing. I expect fewer near-threshold misses and more even results, but the current sample is too
-small to promise how much. Then choose the threshold again on separate validation data.
+The first thing I'd fix is the data. Some clean road is marked as pothole, some potholes are marked as clean, and some test images were also used in training. I'd start by re-checking everything labelled by ann_03, since all the label mistakes I found were theirs. Fixing this won't make the model better, but we'd finally know how good it is. 
+Next, I'd tackle the dark rectangular patches. The model keeps mistaking them for potholes, and they caused 32 of its 35 false alarms at 0.50. Training it on more of these should cut wasted trips. 
+Third, I'd add more pothole examples, especially from evening flights and drone D3, where results look weaker. I hope that means fewer misses, but I'd have to test it on new data to be sure.
 
 ### c. Would I let the client use it today?
-Not on its own, and not to declare any road free of potholes. I would allow a limited pilot that helps human
-reviewers, on these conditions: threshold 0.30; a person checks every alarm before a crew is sent; existing
-inspections continue, because roughly 15% of potholes may still be missed; a sample of unflagged tiles is reviewed
-each week; and evening or D3 imagery gets extra review. Before unsupervised use I would need a clean, independent
-test set from new surveys, with no training overlap and two reviewers on the positives; a few hundred real potholes;
-recall and precision targets agreed with the client in advance, with the lower end of the recall interval above
-the target; acceptable results for each drone and lighting condition; and an explanation from the vendor for the
-missing predictions and the training overlap.
+Not by itself. I'd be happy to try it in a small pilot where it helps people rather than replaces them. I'd set the threshold to 0.30 and have someone check each alarm before sending a crew. Regular road inspections should carry on, because the model can still miss about 15 out of 100 potholes. I'd also check some of the tiles it calls clean every week, and give evening and D3 images extra attention. Before trusting it on its own, I'd want to test it on new surveys with properly checked labels, nothing from training, and a few hundred real potholes. We should agree with the client beforehand on what counts as good enough, and the model should meet that in all lighting conditions and for every drone. I'd also want the vendor to explain the missing predictions and why training images ended up in the test set.
 
 ## What I would do next
-Have a person verify the 14 suspect labels; check near-duplicate (not just identical) images and neighbouring-tile
-leakage; ask how the 80 re-checked tiles were chosen; and test on real held-out surveys.
+Get an authorised reviewer to confirm the 14 suspect labels (I checked them by eye and agreed with all 14)
 
 ## Limits
 The images look very simple or synthetic, so performance on real road imagery may differ. Intervals assume
