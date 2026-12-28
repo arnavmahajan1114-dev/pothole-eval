@@ -11,7 +11,7 @@ Claude also drafted the final wording of the three README answers, which I revie
 ## Where the AI was wrong or incomplete (from Claude's own session)
 
 1. It first assumed the vendor had normalised the labels properly. That gave about 93.2–93.3%, not 92.5%.
-The mismatch showed the assumption was wrong; trying several rules led to the `pot\\\\\\\_hole` explanation.
+The mismatch showed the assumption was wrong; trying several rules led to the `pot_hole` explanation.
 2. Its first error sheet listed "missed potholes" using the human labels as truth. Looking at the images showed
 that many were plain road, so the list mixed model errors with labelling errors.
 3. Its image audit is a brightness-and-shape rule tuned on these very images. It is not a general pothole
