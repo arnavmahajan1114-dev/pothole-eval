@@ -15,3 +15,4 @@ Format: found / had to choose → options → chose and why.
 12. **Threshold** → 0.50; F1 optimum; cost based → 0.30, cost based, with the cost ratio stated as an assumption.
 13. **Uncertainty** → point values; intervals → Wilson 95% intervals, since there are only 59 potholes.
 14. **Data in git** → commit; ignore → Ignored. It is the company's data and the repo may be public.
+15. **How to report the 4 unscored potholes** → leave out; count as misses → Kept the main tables model-only, and in what I'd tell the client I also count them as missed (79% at 0.30), because no alert would be raised.
